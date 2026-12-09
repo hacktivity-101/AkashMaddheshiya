@@ -13,7 +13,7 @@ const STEPS = [
 export default function QualitySection() {
   const [active, setActive] = useState(0);
   return <section className="akash-quality" id="quality-approach">
-    <div className="pj-head"><span className="pj-label">THE QA MINDSET</span><h2 className="pj-title">WHY THE SMALL DETAILS MATTER</h2></div>
+    <div className="pj-head"><span className="pj-label">THE QA MINDSET</span><h2 className="pj-title">WHY QA TESTING MATTERS</h2></div>
     <div className="akash-quality__layout"><div><p>Quality is more than a checklist. It’s confidence that a real person can use the product as intended, across the situations that matter.</p><span className="akash-quality__aside">A FOUR-STEP LOOP · CLICK TO EXPLORE</span></div>
       <div className="akash-quality__steps" role="tablist" aria-label="QA process steps">
         {STEPS.map((step, index) => <button key={step.id} type="button" role="tab" aria-selected={active === index} className={active === index ? "is-active" : ""} onClick={() => setActive(index)}><span>0{index + 1}</span>{step.title}<i>↗</i></button>)}

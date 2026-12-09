@@ -43,14 +43,14 @@
 :root,
 [data-theme="light"] {
   --font-inter: 'Inter', sans-serif;
-  --color-bg: #F9F8FF;
+  --color-bg: #F5F4EF;
   --color-bg-alt: #ffffff;
   --color-text: #060607;
-  --color-text-muted: #2A2B33;
-  --color-text-subtle: #4E5160;
-  --color-accent: #0016EC;
-  --color-accent-soft: #D9E6FF;
-  --color-border: #D8DEEC;
+  --color-text-muted: #62646C;
+  --color-text-subtle: #777983;
+  --color-accent: #123FE8;
+  --color-accent-soft: #DCE4FF;
+  --color-border: #D9D8D2;
   --color-btn-dark-bg: #060607;
   --color-btn-dark-text: #F9F8FF;
   --color-btn-light-bg: #E5E7F2;

@@ -55,11 +55,11 @@ export default function Home() {
           <Header />
           <div className="akash-about__row"><FeaturedVideo /><SubHeader /></div>
         </div>
-        <ExperienceSection />
+        <QualitySection />
         <SkillsSection />
         <Projects />
-        <QualitySection />
         <Certificates />
+        <ExperienceSection />
         <EducationSection />
         <HorizontalScroll />
         <Contact />

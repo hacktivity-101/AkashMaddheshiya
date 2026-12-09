@@ -35,19 +35,19 @@ export const metadata = {
 const themeBootstrap = `
 (function () {
   try {
-    var theme = localStorage.getItem('theme') || 'dark';
+    var theme = localStorage.getItem('akash-theme-v2') || 'light';
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle('dark', theme === 'dark');
   } catch (e) {
-    document.documentElement.dataset.theme = 'dark';
-    document.documentElement.classList.add('dark');
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.classList.remove('dark');
   }
 })();
 `;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="light">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
