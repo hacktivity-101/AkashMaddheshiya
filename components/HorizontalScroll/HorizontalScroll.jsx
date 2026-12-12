@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const TEXT = "Ensuring Software Quality Through Precision Testing & Risk Analysis.";
+const TEXT = "Quality Through Curiosity. Player First, Always.";
 
 const HorizontalScroll = () => {
   const wrapperRef = useRef(null);
@@ -96,7 +96,7 @@ const HorizontalScroll = () => {
     <section className="Horizontal" ref={wrapperRef}>
       <div className="hs-sticky" ref={stickyRef}>
         <h3
-          className="Horizontal__text heading-xl text-[#0016EC]"
+          className="Horizontal__text heading-xl text-[#0F766E]"
           ref={textRef}
         >
           {renderText()}

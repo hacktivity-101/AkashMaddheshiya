@@ -1,36 +1,41 @@
-# Akash Maddheshiya — QA Portfolio
+# Akash Maddheshiya | QA Tester & Game Tester
 
-A cinematic, responsive portfolio for Akash Maddheshiya, QA Tester at Keywords Studios, game tester, and web developer. Built with Next.js static export, React, Framer Motion, and GSAP; designed for GitHub Pages.
+A personal portfolio for Akash Maddheshiya, a QA Tester at Keywords Studios. It presents game QA experience, platform coverage, development work, credentials, education, and contact information.
 
-## Run locally
+The content in this portfolio is based on Akash's supplied CV and previous portfolio. Details not present in those sources have been left out.
 
-```bash
-npm ci
-npm run dev
-```
+## Portfolio sections
 
-Open `http://localhost:3000`.
+- Introduction and intro video
+- About and QA practice
+- Skills, tools, and testing platforms
+- Selected work and learning focus
+- Professional experience
+- Education and credentials
+- Contact links
 
-## Personalize media
+## Technology
 
-- The current portrait is `public/akash-portrait.png`.
-- The current CV is `public/Akash-Maddheshiya-CV.pdf`.
-- To add the hero video, place an MP4 encoded with H.264 at `public/akash-intro.mp4`, then rebuild. The build detects the file and enables the hero video automatically.
-- Recommended video: 1920×1080, 16:9, 10–30 seconds, compressed for web. It autoplays muted and loops; visitors can pause it.
-- Certificate cards currently use designed document placeholders because certificate scans were not included. Add scans under `public/certificates/` (PNG or JPG) when available, then wire each image into `components/Certificates/Certificates.jsx`.
+- Next.js 14 and React 18
+- Tailwind CSS
+- Framer Motion and GSAP
+- GitHub Pages static export
 
-## Profile accuracy
+## Local development
 
-Professional experience, education, contact details, project information, and credentials are based on Akash’s supplied CV and existing portfolio. Automation is described at the level currently confirmed by the CV: fundamentals, basic Selenium, automation test-case design, script understanding, and Core Java fundamentals. Add tools or project examples after confirming them.
+Install Node.js and npm, then run npm install and npm run dev.
 
-No academic marks are displayed. The site does not claim web QA or production automation employment; it distinguishes current game QA experience, web development experience, and QA learning areas.
+Open http://localhost:3000.
 
-## GitHub Pages
+The project is configured for the `hacktivity-101/AkashMaddheshiya` GitHub Pages repository. The expected site URL is https://hacktivity-101.github.io/AkashMaddheshiya/.
 
-The project exports to `out/`. The production base path is configured as `/AkashMaddheshiya` in `next.config.js`. The included GitHub Actions workflow builds and deploys the static export when pushed to `main`.
+## Personal assets
 
-For the first deployment, open the repository’s **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions** if it is not already selected.
+- public/Akash_Maddheshiya_Resume.pdf — supplied CV
+- public/akash-intro-latest.mp4 — supplied intro video
+- public/akash-intro-poster-dark.jpg and public/akash-intro-poster-light.jpg — theme-specific intro frames
+- public/akash-profile.jpg — supplied profile photo
 
-## Source acknowledgement
+## Source and publishing note
 
-The page structure and interaction system are adapted from [Sumit Panchal’s Manual QA Portfolio](https://github.com/lifeofthecoders/Sumit_Panchal_Manual_QA_Portfolio) with the repository owner’s permission. Reference-owner personal copy, photographs, videos, CV, and certificates have been removed from this personalized source package.
+This portfolio adapts the component structure and animation code from the [Sumit Panchal Manual QA Portfolio](https://github.com/lifeofthecoders/Sumit_Panchal_Manual_QA_Portfolio), with permission to republish the adaptation confirmed by Akash. The personal details and media come from Akash's supplied CV and previous portfolio.

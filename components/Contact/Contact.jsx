@@ -1,21 +1,98 @@
 "use client";
 
-import { motion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ContactIconLinks from "./ContactIconLinks";
 
-export default function Contact() {
+const EMAIL_ADDRESS = "maddyakash2136@gmail.com";
+
+const Contact = () => {
+  const sectionRef = useRef(null);
+  const eyebrowRef = useRef(null);
+  const headlineRef = useRef(null);
+  const emailRef = useRef(null);
+  const ctaRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const eyebrowChars = eyebrowRef.current?.querySelectorAll(".ct-char") ?? [];
+      const headlineChars = headlineRef.current?.querySelectorAll(".ct-char") ?? [];
+
+      gsap.from(eyebrowChars, {
+        opacity: 0,
+        y: 40,
+        duration: 1,
+        stagger: { amount: 0.4, from: "start" },
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: eyebrowRef.current,
+          start: "top 90%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.from(headlineChars, {
+        opacity: 0,
+        y: 200,
+        duration: 1.4,
+        stagger: { amount: 0.6, from: "start" },
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: headlineRef.current,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.from([emailRef.current, ctaRef.current], {
+        autoAlpha: 0,
+        y: 50,
+        duration: 1,
+        stagger: 0.15,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: emailRef.current,
+          start: "top 95%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    }, sectionRef.current);
+
+    return () => ctx.revert();
+  }, []);
+
+  const splitChars = (text) =>
+    text.split("").map((char, index) => (
+      <span key={index} className="ct-char" style={{ display: "inline-block" }}>
+        {char === " " ? "\u00A0" : char}
+      </span>
+    ));
+
   return (
-    <section id="contact-section" className="akash-contact">
-      <motion.div className="akash-contact__inner" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-        <span className="akash-section-label">LET’S BUILD CONFIDENCE IN THE DETAILS</span>
-        <h2>Have a product<br />worth getting <em>right?</em></h2>
-        <p>Open to conversations about game QA, web and application testing, and quality-focused teams.</p>
-        <a className="akash-button" href="mailto:maddyakash2136@gmail.com">EMAIL AKASH <span>↗</span></a>
-        <div className="akash-contact__links">
-          <a href="tel:+917080675701">+91 70806 75701</a>
-          <a href="https://www.linkedin.com/in/akashmaddheshiya" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
-          <a href="https://github.com/hacktivity-101" target="_blank" rel="noreferrer">GITHUB ↗</a>
-        </div>
-      </motion.div>
+    <section id="contact-section" ref={sectionRef}>
+      <div id="ct-eyebrow" ref={eyebrowRef}>
+        {splitChars("let's talk about game quality")}
+      </div>
+      <h2 id="ct-headline" ref={headlineRef}>
+        {splitChars("Say Hello.")}
+      </h2>
+      <a
+        id="ct-email"
+        href={"mailto:" + EMAIL_ADDRESS}
+        ref={emailRef}
+        aria-label="Email Akash Maddheshiya"
+      >
+        {EMAIL_ADDRESS}
+      </a>
+      <div id="ct-actions" className="contact-icon-row" ref={ctaRef} role="group" aria-label="Contact links">
+        <ContactIconLinks />
+      </div>
     </section>
   );
-}
+};
+
+export default Contact;

@@ -1,39 +1,130 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import CertificateModal from "./CertificateModal";
 
 const CREDENTIALS = [
-  { id: "fqa", title: "FQA Tester", issuer: "Keywords Studios", category: "QUALITY ASSURANCE", code: "01", icon: "ri-gamepad-line", note: "Listed in Akash’s CV as FQA Tester – Keywords Studios." },
-  { id: "testing", title: "Mastering Software Testing", issuer: "TrainerCentral", category: "QUALITY ASSURANCE", code: "02", icon: "ri-checkbox-circle-line", note: "Software testing credential listed in Akash’s CV." },
-  { id: "mern", title: "MERN Stack Development", issuer: "Digipodium", category: "DEVELOPMENT", code: "03", icon: "ri-code-box-line", note: "MERN stack development credential listed in Akash’s CV." },
-  { id: "mobile", title: "Mobile Application Development", issuer: "Babu Banarasi Das University", category: "DEVELOPMENT", code: "04", icon: "ri-smartphone-line", note: "Mobile application development credential listed in Akash’s CV." },
-  { id: "ibm", title: "IBM Data Concepts", issuer: "IBM", category: "TECHNICAL", code: "05", icon: "ri-database-2-line", note: "IBM Data Concepts credential listed in Akash’s CV." },
+  {
+    id: "fqa-tester",
+    title: "FQA Tester",
+    issuer: "Keywords Studios",
+    category: "QUALITY ASSURANCE",
+    description: "Functional QA credential listed on my CV.",
+  },
+  {
+    id: "mastering-software-testing",
+    title: "Mastering Software Testing",
+    issuer: "TrainerCentral",
+    category: "QUALITY ASSURANCE",
+    description: "Software testing credential listed on my CV.",
+  },
+  {
+    id: "mern-development",
+    title: "MERN Stack Development",
+    issuer: "Digipodium",
+    category: "DEVELOPMENT",
+    description: "Development credential listed on my CV.",
+  },
+  {
+    id: "mobile-application-development",
+    title: "Mobile Application Development",
+    issuer: "Babu Banarasi Das University",
+    category: "DEVELOPMENT",
+    description: "Mobile application development credential listed on my CV.",
+  },
+  {
+    id: "ibm-data-concepts",
+    title: "IBM Data Concepts",
+    issuer: "IBM",
+    category: "TECHNICAL",
+    description: "Data concepts credential listed on my CV.",
+  },
 ];
 
-const FILTERS = ["ALL", "QUALITY ASSURANCE", "DEVELOPMENT", "TECHNICAL"];
+const CATEGORIES = ["ALL", "QUALITY ASSURANCE", "DEVELOPMENT", "TECHNICAL"];
 
-export default function Certificates() {
-  const [filter, setFilter] = useState("ALL");
-  const [selected, setSelected] = useState(null);
-  const filtered = filter === "ALL" ? CREDENTIALS : CREDENTIALS.filter((item) => item.category === filter);
+const Certificates = () => {
+  const [activeCategory, setActiveCategory] = useState("ALL");
+  const visibleCredentials =
+    activeCategory === "ALL"
+      ? CREDENTIALS
+      : CREDENTIALS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="certificates-section" className="akash-certificates">
-      <div className="pj-head"><span className="pj-label">LEARNING, CERTIFIED</span><h2 className="pj-title">MILESTONES IN THE TOOLKIT</h2></div>
-      <div className="akash-certificates__intro"><p>Five credentials from software testing, game QA, application development, and data concepts.</p><span>SELECT A CARD TO EXPLORE ↗</span></div>
-      <div className="akash-certificates__filters" role="group" aria-label="Filter certificates">
-        {FILTERS.map((item) => <button key={item} type="button" className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)}>{item}</button>)}
+    <section
+      id="certificates-section"
+      className="w-full px-6 sm:px-12 lg:px-20 py-24 bg-bg text-fg"
+    >
+      <div className="pj-head mb-8">
+        <span className="pj-label">LEARNING &amp; CREDENTIALS</span>
+        <h2 className="pj-title">milestones in the toolkit</h2>
       </div>
-      <motion.div layout className="akash-certificates__grid">
+
+      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+        {CATEGORIES.map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => setActiveCategory(category)}
+            className={
+              "px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all whitespace-nowrap cursor-pointer " +
+              (activeCategory === category
+                ? "bg-fg text-bg shadow-sm"
+                : "bg-fg/5 text-fg-muted hover:text-fg hover:bg-fg/10")
+            }
+          >
+            {category}
+            {category === "ALL" ? " (" + CREDENTIALS.length + ")" : ""}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <AnimatePresence mode="popLayout">
-          {filtered.map((item, index) => <motion.button key={item.id} type="button" className="akash-cert-card" onClick={() => setSelected(item)} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.28, delay: index * 0.035 }} whileHover={{ y: -6 }}>
-            <span className="akash-cert-card__top"><span>{item.category}</span><b>{item.code}</b></span><span className="akash-cert-card__icon"><i className={item.icon} /></span><span className="akash-cert-card__title">{item.title}</span><span className="akash-cert-card__issuer">{item.issuer}</span><span className="akash-cert-card__bottom">VIEW CREDENTIAL DETAILS <i>↗</i></span>
-          </motion.button>)}
+          {visibleCredentials.map((credential, index) => (
+            <motion.article
+              key={credential.id}
+              layout
+              initial={{ opacity: 0, scale: 0.96, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35, delay: index * 0.03 }}
+              className="cert-card group p-5 rounded-2xl bg-bg-alt border border-theme-border hover:border-accent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
+            >
+              <div>
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-accent-soft border border-theme-border group-hover:border-accent/40 transition-colors flex flex-col items-center justify-center text-accent">
+                  <span className="text-xs font-mono tracking-[0.3em] uppercase">
+                    AKASH · CREDENTIAL
+                  </span>
+                  <span className="text-5xl font-bold tracking-tight mt-2">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="mb-2">
+                  <span className="text-[10px] font-mono px-0 py-0.5 rounded-full bg-accent/10 text-accent font-semibold tracking-wider uppercase">
+                    {credential.category}
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-semibold tracking-tight text-fg group-hover:text-accent transition-colors duration-300 line-clamp-2 mb-1.5">
+                  {credential.title}
+                </h3>
+                <p className="text-xs font-medium text-fg-muted/90 mb-2">
+                  {credential.issuer}
+                </p>
+                <p className="text-xs text-fg-muted line-clamp-2 leading-relaxed">
+                  {credential.description}
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-theme-border/60 flex items-center justify-between text-xs font-medium">
+                <span className="text-fg-muted">Listed on CV</span>
+                <span className="text-accent" aria-hidden="true">✳</span>
+              </div>
+            </motion.article>
+          ))}
         </AnimatePresence>
-      </motion.div>
-      <CertificateModal cert={selected} onClose={() => setSelected(null)} />
+      </div>
     </section>
   );
-}
+};
+
+export default Certificates;

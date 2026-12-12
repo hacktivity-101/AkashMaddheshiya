@@ -1,10 +1,45 @@
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import Image from "next/image";
 import { assetPath } from "../../lib/assetPath";
 
-export default function FeaturedVideo() {
+const FeaturedVideo = ({ refForward, ...props }) => {
+  const ref = useRef(null);
+
+  const variants = {
+    initial: { scale: 1, x: 0, y: 0 },
+    animate: { scale: 1.08, x: 0, y: 0 },
+  };
+
+  const { scrollYProgress } = useScroll({
+    target: refForward,
+    layoutEffect: false,
+  });
+
+  const [progress, setProgress] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setProgress(value);
+  });
+
   return (
-    <figure className="akash-about-portrait">
-      <img src={assetPath("/akash-portrait.png")} alt="Akash Maddheshiya" loading="lazy" />
-      <figcaption><span>GET TO KNOW ME</span><b>01 — 04</b></figcaption>
-    </figure>
+    <motion.div
+      ref={ref}
+      variants={variants}
+      initial="initial"
+      animate={progress > 0.5 ? "animate" : "initial"}
+      className="relative w-full aspect-[3/4] md:aspect-[856/1024] overflow-hidden rounded-3xl shadow-xl z-30 border border-fg/10 bg-bg-alt"
+      {...props}
+    >
+      <Image
+        src={assetPath('/akash-profile.jpg')}
+        alt="Akash Maddheshiya"
+        fill
+        priority
+        sizes="(max-width: 768px) 80vw, 40vw"
+        className="object-cover object-top"
+      />
+    </motion.div>
   );
-}
+};
+
+export default FeaturedVideo;

@@ -1,72 +1,261 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { motion } from "framer-motion";
 import { assetPath } from "../../lib/assetPath";
+import ContactIconLinks from "../Contact/ContactIconLinks";
 
-const HERO_VIDEO_ENABLED = process.env.NEXT_PUBLIC_HERO_VIDEO === "true";
-
-export default function HeroSection() {
+const HeroSection = () => {
+  const mediaContainerRef = useRef(null);
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
+  const loaderRef = useRef(null);
+  const [loaderDone, setLoaderDone] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    if (!HERO_VIDEO_ENABLED || !videoRef.current) return;
-    videoRef.current.play().catch(() => setPlaying(false));
+    document.body.style.overflow = "hidden";
+    gsap.set(mediaContainerRef.current, { autoAlpha: 0, scale: 1.04 });
+
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        setLoaderDone(true);
+        document.body.style.overflow = "";
+      },
+    });
+
+    timeline.to(
+      loaderRef.current,
+      { y: "-100%", duration: 1, ease: "power3.out" },
+      2.1
+    );
+    timeline.to(
+      mediaContainerRef.current,
+      { autoAlpha: 1, scale: 1, duration: 1.1, ease: "power2.out" },
+      2.25
+    );
+
+    return () => {
+      timeline.kill();
+      document.body.style.overflow = "";
+    };
   }, []);
 
+  const handleScrollToWork = (event) => {
+    event.preventDefault();
+    const target =
+      document.getElementById("projects-section") ||
+      document.getElementById("about");
+    if (!target) return;
+
+    const lenis = window.__lenis;
+    if (lenis && typeof lenis.scrollTo === "function") {
+      lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const togglePlay = async () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    try {
+      videoRef.current.muted = false;
+      await videoRef.current.play();
+      setIsPlaying(true);
+    } catch {
+      videoRef.current.muted = true;
+      await videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.15 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
-    <section id="hero-section" className="akash-hero">
-      <div className="akash-hero__backdrop" aria-hidden="true" />
-      {HERO_VIDEO_ENABLED ? (
-        <video
-          ref={videoRef}
-          className="akash-hero__media"
-          src={assetPath("/akash-intro.mp4")}
-          poster={assetPath("/akash-portrait.png")}
-          muted
-          loop
-          playsInline
-          autoPlay
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          aria-label="Akash Maddheshiya portfolio introduction video"
-        />
-      ) : (
-        <img className="akash-hero__portrait" src={assetPath("/akash-portrait.png")} alt="Akash Maddheshiya" fetchPriority="high" />
-      )}
-      <div className="akash-hero__shade" aria-hidden="true" />
-      <motion.div
-        className="akash-hero__copy"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: .8, ease: [.16, 1, .3, 1] }}
+    <>
+      <div
+        id="loader"
+        ref={loaderRef}
+        className="fixed inset-0 z-[100002] flex flex-col items-center justify-center bg-[#0d0d11] text-[#F5F1EA]"
       >
-        <div className="akash-hero__eyebrow"><i /> AKASH MADHESHIYA · QUALITY ASSURANCE</div>
-        <h1>
-          <span>GAME QA · APPLICATIONS · WEB</span>
-          QUALITY ISN&apos;T A<br />CHECKPOINT.<br />
-          <em>IT&apos;S A STANDARD.</em>
-        </h1>
-        <p className="akash-hero__role">QA TESTER <i>×</i> GAME TESTER <i>×</i> QUALITY ADVOCATE</p>
-        <p className="akash-hero__intro">I test how products behave in real hands, on real devices, and through the edge cases that shape a player&apos;s experience.</p>
-        <div className="akash-hero__actions">
-          <a href="#experience-section" className="akash-button">EXPLORE MY WORK <span>↘</span></a>
-          <a href={assetPath("/Akash-Maddheshiya-CV.pdf")} download="Akash-Maddheshiya-CV.pdf" className="akash-button akash-button--ghost">DOWNLOAD CV <span>↓</span></a>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col items-center justify-center text-center px-4"
+        >
+          <img
+            src={assetPath("/akash-profile.jpg")}
+            alt=""
+            className="mb-6 h-24 w-24 rounded-full border border-white/10 object-cover object-top ring-2 ring-accent/40"
+          />
+          <p className="text-xs font-bold tracking-[0.3em] uppercase text-white/65">
+            QA TESTER · GAME QUALITY
+          </p>
+          <div className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-widest uppercase">
+            Akash Maddheshiya
+          </div>
+        </motion.div>
+      </div>
+
+      <section
+        id="hero-section"
+        className="relative min-h-[650px] h-screen w-full overflow-hidden select-none bg-bg text-fg transition-colors duration-300"
+      >
+        <div
+          ref={mediaContainerRef}
+          className="absolute inset-0 z-0 overflow-hidden bg-bg"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_76%_52%,rgba(15,118,110,0.14),transparent_40%)]" />
+          <div
+            aria-hidden="true"
+            className={
+              "absolute inset-0 transition-opacity duration-700 " +
+              (isPlaying ? "opacity-0 pointer-events-none" : "opacity-100")
+            }
+          >
+            <img
+              src={assetPath("/akash-intro-poster-light.jpg")}
+              alt=""
+              className="hero-theme-frame hero-frame-light"
+            />
+            <img
+              src={assetPath("/akash-intro-poster-dark.jpg")}
+              alt=""
+              className="hero-theme-frame hero-frame-dark"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className={
+              "hero-frame-overlay absolute inset-0 transition-opacity duration-700 " +
+              (isPlaying ? "opacity-0" : "opacity-100")
+            }
+          />
+          <video
+            ref={videoRef}
+            src={assetPath("/akash-intro-latest.mp4")}
+            playsInline
+            preload="none"
+            onEnded={() => setIsPlaying(false)}
+            className={
+              "absolute inset-0 h-full w-full object-fill transition-opacity duration-700 " +
+              (isPlaying ? "opacity-100" : "opacity-0 pointer-events-none")
+            }
+          />
         </div>
-      </motion.div>
-      <div className="akash-hero__video-slot">{HERO_VIDEO_ENABLED ? (playing ? "INTRO VIDEO PLAYING" : "INTRO VIDEO READY") : "INTRO VIDEO · SLOT READY FOR YOUR MP4"}</div>
-      {HERO_VIDEO_ENABLED && (
-        <button className="akash-hero__video-toggle" type="button" onClick={() => {
-          if (!videoRef.current) return;
-          if (playing) videoRef.current.pause();
-          else videoRef.current.play().catch(() => setPlaying(false));
-        }} aria-label={playing ? "Pause introduction video" : "Play introduction video"}>
-          {playing ? "PAUSE VIDEO" : "PLAY VIDEO"} <span>{playing ? "Ⅱ" : "▶"}</span>
-        </button>
-      )}
-      <div className="akash-hero__location">INDIA <span>·</span> QA TESTER AT KEYWORDS STUDIOS</div>
-      <a href="#about" className="akash-hero__scroll">SCROLL TO EXPLORE <span>↓</span></a>
-    </section>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate={loaderDone ? "visible" : "hidden"}
+          className="hero-copy absolute left-6 top-[15%] z-10 flex max-w-[590px] flex-col items-start text-left sm:left-12 lg:left-20"
+        >
+          <motion.span
+            variants={itemVariants}
+            className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-fg-muted"
+          >
+            HELLO, I&apos;M AKASH MADDHESHIYA
+          </motion.span>
+
+          <motion.div variants={itemVariants} className="mb-4 flex items-center gap-1.5">
+            <div className="h-[1.5px] w-12 bg-accent" />
+            <div className="h-2 w-2 rounded-full bg-accent" />
+          </motion.div>
+
+          <motion.h1
+            variants={itemVariants}
+            className="mb-4 text-4xl font-black uppercase leading-[1.04] tracking-tight text-fg sm:text-5xl lg:text-6xl"
+          >
+            PLAYER FIRST.
+            <br />
+            DETAILS MATTER.
+            <br />
+            <span className="text-accent">QUALITY THROUGH CURIOSITY.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={itemVariants}
+            className="mb-7 max-w-[44ch] text-sm font-semibold leading-relaxed text-fg-muted"
+          >
+            I&apos;m a QA Tester at Keywords Studios, testing tactical shooter,
+            stealth, adventure, and strategy games across console, PC, and
+            mobile. I care about clear reproduction steps, dependable
+            regression checks, and how every change feels to a player.
+          </motion.p>
+
+          <motion.div
+            variants={itemVariants}
+            className="hero-actions flex flex-wrap items-center gap-3"
+          >
+            <a
+              href="#projects-section"
+              onClick={handleScrollToWork}
+              className="hero-primary-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold tracking-wide shadow-md transition-all active:scale-95"
+            >
+              <span>VIEW MY WORK</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={assetPath("/Akash_Maddheshiya_Resume.pdf")}
+              download="Akash_Maddheshiya_Resume.pdf"
+              className="hero-resume-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold tracking-wide shadow-md transition-all active:scale-95"
+            >
+              <span>DOWNLOAD CV</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </motion.div>
+
+          <motion.div
+            variants={itemVariants}
+            className="contact-icon-row hero-socials mt-6"
+          >
+            <ContactIconLinks />
+          </motion.div>
+        </motion.div>
+
+        <div className="hero-video-prompt absolute bottom-8 right-6 z-20 flex flex-col items-center gap-3 sm:bottom-12 sm:right-12">
+          <span className="hero-video-label text-xs font-mono uppercase tracking-[0.18em] text-fg-muted">
+            INTRO VIDEO
+          </span>
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
+            className="hero-video-control flex items-center gap-3 rounded-full border px-4 py-2.5 shadow-md backdrop-blur-sm transition-all active:scale-95"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-fg/10">
+              {isPlaying ? "Ⅱ" : "▶"}
+            </span>
+            <span className="pr-2 text-[11px] font-bold uppercase tracking-[0.18em]">
+              {isPlaying ? "PAUSE INTRO" : "PLAY INTRO"}
+            </span>
+          </button>
+        </div>
+      </section>
+    </>
   );
-}
+};
+
+export default HeroSection;
