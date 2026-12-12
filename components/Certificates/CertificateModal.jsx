@@ -94,12 +94,14 @@ const CertificateModal = ({ cert, isOpen, onClose }) => {
                   {cert.issuer}
                 </span>
 
-                <span className="text-fg-muted text-xs">
-                  {cert.date}
-                  {cert.credentialId
-                    ? ` • ID: ${cert.credentialId}`
-                    : ""}
-                </span>
+                {(cert.date || cert.credentialId) && (
+                  <span className="text-fg-muted text-xs">
+                    {cert.date}
+                    {cert.credentialId
+                      ? ` • ID: ${cert.credentialId}`
+                      : ""}
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-3 flex-wrap">

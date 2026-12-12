@@ -2,49 +2,45 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { assetPath } from "../../lib/assetPath";
+import CertificateModal from "./CertificateModal";
 
 const CREDENTIALS = [
   {
-    id: "fqa-tester",
-    title: "FQA Tester",
-    issuer: "Keywords Studios",
-    category: "QUALITY ASSURANCE",
-    description: "Functional QA credential listed on my CV.",
-  },
-  {
-    id: "mastering-software-testing",
-    title: "Mastering Software Testing",
-    issuer: "TrainerCentral",
-    category: "QUALITY ASSURANCE",
-    description: "Software testing credential listed on my CV.",
-  },
-  {
-    id: "mern-development",
-    title: "MERN Stack Development",
-    issuer: "Digipodium",
-    category: "DEVELOPMENT",
-    description: "Development credential listed on my CV.",
+    id: "ibm-cloud-essentials",
+    title: "IBM Cloud Essentials",
+    issuer: "IBM Skills Network",
+    category: "TECHNICAL",
+    description: "Foundational credential in IBM Cloud Essentials.",
+    image: "/certificates/certificate-1.jpg",
   },
   {
     id: "mobile-application-development",
     title: "Mobile Application Development",
     issuer: "Babu Banarasi Das University",
     category: "DEVELOPMENT",
-    description: "Mobile application development credential listed on my CV.",
+    description:
+      "Value Added Course from the School of Computer Applications.",
+    date: "26 February–26 July 2024",
+    image: "/certificates/certificate-2.jpg",
   },
   {
-    id: "ibm-data-concepts",
-    title: "IBM Data Concepts",
-    issuer: "IBM",
+    id: "google-my-business",
+    title: "Google My Business",
+    issuer: "Google",
     category: "TECHNICAL",
-    description: "Data concepts credential listed on my CV.",
+    description: "Google My Business course completion certificate.",
+    date: "16 April 2024",
+    credentialId: "282826663",
+    image: "/certificates/certificate-3.jpg",
   },
 ];
 
-const CATEGORIES = ["ALL", "QUALITY ASSURANCE", "DEVELOPMENT", "TECHNICAL"];
+const CATEGORIES = ["ALL", "DEVELOPMENT", "TECHNICAL"];
 
 const Certificates = () => {
   const [activeCategory, setActiveCategory] = useState("ALL");
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const visibleCredentials =
     activeCategory === "ALL"
       ? CREDENTIALS
@@ -66,6 +62,7 @@ const Certificates = () => {
             key={category}
             type="button"
             onClick={() => setActiveCategory(category)}
+            aria-pressed={activeCategory === category}
             className={
               "px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all whitespace-nowrap cursor-pointer " +
               (activeCategory === category
@@ -92,14 +89,23 @@ const Certificates = () => {
               className="cert-card group p-5 rounded-2xl bg-bg-alt border border-theme-border hover:border-accent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
             >
               <div>
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-accent-soft border border-theme-border group-hover:border-accent/40 transition-colors flex flex-col items-center justify-center text-accent">
-                  <span className="text-xs font-mono tracking-[0.3em] uppercase">
-                    AKASH · CREDENTIAL
+                <button
+                  type="button"
+                  onClick={() => setSelectedCertificate(credential)}
+                  aria-label={"View " + credential.title + " certificate"}
+                  className="relative block w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-fg/5 border border-theme-border group-hover:border-accent/40 transition-colors cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <img
+                    src={assetPath(credential.image)}
+                    alt={credential.title + " certificate"}
+                    loading="lazy"
+                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute bottom-3 right-3 rounded-full bg-bg/90 px-3 py-1.5 text-[10px] font-semibold tracking-wide text-fg shadow-sm">
+                    VIEW CERTIFICATE ↗
                   </span>
-                  <span className="text-5xl font-bold tracking-tight mt-2">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                </button>
+
                 <div className="mb-2">
                   <span className="text-[10px] font-mono px-0 py-0.5 rounded-full bg-accent/10 text-accent font-semibold tracking-wider uppercase">
                     {credential.category}
@@ -115,14 +121,21 @@ const Certificates = () => {
                   {credential.description}
                 </p>
               </div>
+
               <div className="pt-4 mt-4 border-t border-theme-border/60 flex items-center justify-between text-xs font-medium">
-                <span className="text-fg-muted">Listed on CV</span>
+                <span className="text-fg-muted">Certificate image</span>
                 <span className="text-accent" aria-hidden="true">✳</span>
               </div>
             </motion.article>
           ))}
         </AnimatePresence>
       </div>
+
+      <CertificateModal
+        cert={selectedCertificate}
+        isOpen={Boolean(selectedCertificate)}
+        onClose={() => setSelectedCertificate(null)}
+      />
     </section>
   );
 };
