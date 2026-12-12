@@ -7,6 +7,9 @@ import { assetPath } from "../../lib/assetPath";
 
 
 const CertificateModal = ({ cert, isOpen, onClose }) => {
+  const certificateAsset = cert?.file || cert?.image;
+  const isPdf = cert?.file?.toLowerCase().endsWith(".pdf");
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -80,11 +83,19 @@ const CertificateModal = ({ cert, isOpen, onClose }) => {
 
             {/* Certificate Image */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex items-center justify-center bg-black/10 min-h-[300px]">
-              <img
-                src={assetPath(cert.image)}
-                alt={cert.title}
-                className="max-h-[64vh] w-auto max-w-full object-contain rounded-lg shadow-lg border border-fg/10"
-              />
+              {isPdf ? (
+                <iframe
+                  src={`${assetPath(cert.file)}#toolbar=0&view=FitH`}
+                  title={cert.title + " certificate PDF"}
+                  className="w-full h-[64vh] rounded-lg bg-white shadow-lg"
+                />
+              ) : (
+                <img
+                  src={assetPath(cert.image)}
+                  alt={cert.title}
+                  className="max-h-[64vh] w-auto max-w-full object-contain rounded-lg shadow-lg border border-fg/10"
+                />
+              )}
             </div>
 
             {/* Footer */}
@@ -118,8 +129,8 @@ const CertificateModal = ({ cert, isOpen, onClose }) => {
                 )}
 
                 <a
-                  href={assetPath(cert.image)}
-                  download={cert.image.split("/").pop() || "certificate.png"}
+                  href={assetPath(certificateAsset)}
+                  download={certificateAsset.split("/").pop() || "certificate"}
                   className="px-4 py-2 rounded-full border border-theme-border text-fg font-medium text-xs tracking-wider uppercase hover:bg-fg/5 transition-colors inline-flex items-center gap-2"
                   title="Open Full Asset"
                 >

@@ -7,6 +7,17 @@ import CertificateModal from "./CertificateModal";
 
 const CREDENTIALS = [
   {
+    id: "mastering-software-testing",
+    title: "Mastering Software Testing",
+    issuer: "TrainerCentral",
+    category: "QUALITY ASSURANCE",
+    description: "Course completion certificate.",
+    credentialId: "TWBL3J749YNT5",
+    verifyUrl: "https://elearning.trainercentralsite.in/certificate-validation",
+    image: "/certificates/mastering-software-testing-preview.png",
+    file: "/certificates/mastering-software-testing.pdf",
+  },
+  {
     id: "ibm-cloud-essentials",
     title: "IBM Cloud Essentials",
     issuer: "IBM Skills Network",
@@ -36,7 +47,7 @@ const CREDENTIALS = [
   },
 ];
 
-const CATEGORIES = ["ALL", "DEVELOPMENT", "TECHNICAL"];
+const CATEGORIES = ["ALL", "QUALITY ASSURANCE", "DEVELOPMENT", "TECHNICAL"];
 
 const Certificates = () => {
   const [activeCategory, setActiveCategory] = useState("ALL");
