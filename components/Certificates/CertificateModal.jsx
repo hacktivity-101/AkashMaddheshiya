@@ -85,7 +85,7 @@ const CertificateModal = ({ cert, isOpen, onClose }) => {
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex items-center justify-center bg-black/10 min-h-[300px]">
               {isPdf ? (
                 <iframe
-                  src={`${assetPath(cert.file)}#toolbar=0&view=FitH`}
+                  src={`${assetPath(cert.file)}#toolbar=0&view=Fit`}
                   title={cert.title + " certificate PDF"}
                   className="w-full h-[64vh] rounded-lg bg-white shadow-lg"
                 />
