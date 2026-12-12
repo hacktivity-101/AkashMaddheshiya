@@ -75,10 +75,10 @@ const Contact = () => {
   return (
     <section id="contact-section" ref={sectionRef}>
       <div id="ct-eyebrow" ref={eyebrowRef}>
-        {splitChars("let's talk about game quality")}
+        {splitChars("Have an opportunity in mind?")}
       </div>
       <h2 id="ct-headline" ref={headlineRef}>
-        {splitChars("Say Hello.")}
+        {splitChars("Let's Talk.")}
       </h2>
       <a
         id="ct-email"
@@ -88,8 +88,8 @@ const Contact = () => {
       >
         {EMAIL_ADDRESS}
       </a>
-      <div id="ct-actions" className="contact-icon-row" ref={ctaRef} role="group" aria-label="Contact links">
-        <ContactIconLinks />
+      <div id="ct-actions" className="contact-actions" ref={ctaRef} role="group" aria-label="Contact links">
+        <ContactIconLinks variant="buttons" />
       </div>
     </section>
   );

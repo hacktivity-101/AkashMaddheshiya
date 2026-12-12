@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 const GitHubMark = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -16,43 +16,78 @@ const CONTACT_LINKS = [
   {
     href: "https://github.com/hacktivity-101",
     label: "GitHub",
+    buttonLabel: "GitHub",
     Icon: GitHubMark,
     external: true,
   },
   {
     href: "https://www.linkedin.com/in/akashmaddheshiya",
     label: "LinkedIn",
+    buttonLabel: "LinkedIn",
     Icon: LinkedInMark,
     external: true,
   },
   {
     href: "mailto:maddyakash2136@gmail.com",
     label: "Email",
+    buttonLabel: "Send Email",
     Icon: Mail,
   },
   {
     href: "tel:+917080675701",
     label: "Call +91 70806 75701",
+    buttonLabel: "Call",
     Icon: Phone,
   },
 ];
 
-const ContactIconLinks = () => (
-  <>
-    {CONTACT_LINKS.map(({ href, label, Icon, external }) => (
-      <a
-        key={label}
-        href={href}
-        className="contact-icon-link"
-        aria-label={label}
-        title={label}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
-      >
-        <Icon size={19} strokeWidth={2.2} aria-hidden="true" focusable="false" />
-      </a>
-    ))}
-  </>
-);
+const ContactIconLinks = ({ variant = "icons" }) => {
+  const links =
+    variant === "buttons"
+      ? [...CONTACT_LINKS].sort((a, b) => {
+          const order = ["Send Email", "GitHub", "LinkedIn", "Call"];
+          return order.indexOf(a.buttonLabel) - order.indexOf(b.buttonLabel);
+        })
+      : CONTACT_LINKS;
+
+  return (
+    <>
+      {links.map(({ href, label, buttonLabel, Icon, external }) => (
+        <a
+          key={label}
+          href={href}
+          className={
+            variant === "buttons"
+              ? "contact-action-link" +
+                (buttonLabel === "Send Email" ? " contact-action-link--primary" : "")
+              : "contact-icon-link"
+          }
+          aria-label={
+            variant === "buttons" && buttonLabel === "Send Email"
+              ? "Send email to Akash Maddheshiya"
+              : label
+          }
+          title={label}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+        >
+          {variant === "buttons" ? (
+            <>
+              <span>{buttonLabel}</span>
+              <ArrowUpRight
+                size={18}
+                strokeWidth={2}
+                aria-hidden="true"
+                focusable="false"
+              />
+            </>
+          ) : (
+            <Icon size={19} strokeWidth={2.2} aria-hidden="true" focusable="false" />
+          )}
+        </a>
+      ))}
+    </>
+  );
+};
 
 export default ContactIconLinks;
