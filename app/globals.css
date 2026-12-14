@@ -178,6 +178,9 @@
 
 .contact-icon-link svg {
   display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
 }
 
 .contact-icon-link:hover {
