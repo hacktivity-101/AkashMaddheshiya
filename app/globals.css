@@ -167,10 +167,10 @@
   height: 44px;
   align-items: center;
   justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
   text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease,
     border-color 0.2s ease, transform 0.2s ease;
@@ -183,8 +183,8 @@
 .contact-icon-link:hover {
   transform: scale(0.96);
   border-color: var(--color-accent);
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 .contact-icon-link:active {
