@@ -80,12 +80,12 @@ export default function Home() {
     <SmoothScroll>
       <Suspense
         fallback={
-          <div className="w-screen bg-black h-screen text-white text-4xl md:text-7xl lg:text-9xl flex items-center justify-center">
+          <div className="w-full bg-black h-screen text-white text-4xl md:text-7xl lg:text-9xl flex items-center justify-center">
             Loading...
           </div>
         }
       >
-        <div className="bg-bg text-fg h-auto w-screen overflow-x-hidden">
+        <div className="bg-bg text-fg h-auto w-full overflow-x-hidden">
           <Navbar />
 
           <HeroSection />
@@ -130,6 +130,7 @@ export default function Home() {
           {/* GradualBlur — hidden when footer is in view */}
           <div
             ref={blurRef}
+            className="site-scroll-blur"
             aria-hidden="true"
             style={{
               position: "fixed",

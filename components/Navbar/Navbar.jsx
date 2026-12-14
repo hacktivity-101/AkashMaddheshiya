@@ -99,7 +99,7 @@ function Navbar() {
     <>
       {/* Mobile Navbar */}
       <div
-        className={`fixed top-0 left-0 z-[100001] w-full px-5 py-5 lg:hidden transition-all duration-300 ${scrolled ? "bg-bg/85 backdrop-blur-md shadow-sm" : ""
+        className={`mobile-navbar fixed top-0 left-0 z-[100001] w-full px-5 py-5 lg:hidden transition-all duration-300 ${scrolled ? "bg-bg/85 backdrop-blur-md shadow-sm" : ""
           }`}
       >
         <div className="flex w-full items-center justify-between font-extrabold">
@@ -212,7 +212,7 @@ function Navbar() {
 
       {/* Desktop Navbar */}
       <div
-        className={`fixed top-0 left-0 w-full px-6 lg:px-20 z-[100001] transition-all duration-300 ${scrolled
+        className={`hidden lg:block fixed top-0 left-0 w-full px-6 lg:px-20 z-[100001] transition-all duration-300 ${scrolled
           ? "bg-bg/85 backdrop-blur-md shadow-sm pt-4 pb-4"
           : "pt-10 pb-10"
           }`}
